@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import "./App.css";
-import bannerBg from "./assets/banner-bg.png";
-import nikAvatar from "./assets/nik-avatar.png";
+import bannerBg from "./assets/Banner3.png";
+import nikAvatar from "./assets/Avatar.png";
 
 const archLogo =
   "data:image/svg+xml;utf8," +
