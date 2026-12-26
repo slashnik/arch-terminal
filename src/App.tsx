@@ -11,8 +11,8 @@ const archLogo =
 const links = [
   { label: "GitHub", detail: "Code & projects", href: "https://github.com/slashnik" },
   { label: "Instagram", detail: "Photos & updates", href: "https://instagram.com" },
-  { label: "YouTube", detail: "Videos", href: "https://youtube.com" },
-  { label: "Steam", detail: "My Steam profile", href: "https://steamcommunity.com" },
+  { label: "YouTube", detail: "Videos", href: "https://www.youtube.com/@slashnik-ey" },
+  { label: "Steam", detail: "My Steam profile", href: "https://steamcommunity.com/id/slashnik-ey/" },
   { label: "Contact", detail: "Say hello", href: "mailto:durunda735@proton.me" },
 ];
 
