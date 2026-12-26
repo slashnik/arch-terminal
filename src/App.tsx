@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import "./App.css";
-import bannerBg from "./assets/Banner3.png";
-import nikAvatar from "./assets/Avatar.png";
+import bannerBg from "./assets/banner-bg.png";
+import nikAvatar from "./assets/nik-avatar.png";
 
 const archLogo =
   "data:image/svg+xml;utf8," +
@@ -33,6 +33,11 @@ export default function App() {
   const [activeWorkspace, setActiveWorkspace] = useState(1);
   const [isMinimized, setIsMinimized] = useState(false);
   const [scrollPercent, setScrollPercent] = useState(0);
+
+  // Draggable window position state
+  const [windowPos, setWindowPos] = useState({ x: 0, y: 0 });
+  const [isDragging, setIsDragging] = useState(false);
+  const dragOffset = useRef({ x: 0, y: 0 });
 
   useEffect(() => {
     const updateClock = () => {
@@ -82,6 +87,35 @@ export default function App() {
     const maxScroll = el.scrollHeight - el.clientHeight;
     el.scrollTo({ top: ratio * maxScroll, behavior: "smooth" });
   };
+
+  // Drag handlers for ~/links window bar
+  const handleDragStart = (e: React.PointerEvent<HTMLElement>) => {
+    if (e.button !== 0 && e.pointerType === "mouse") return;
+    setIsDragging(true);
+    dragOffset.current = {
+      x: e.clientX - windowPos.x,
+      y: e.clientY - windowPos.y,
+    };
+  };
+
+  useEffect(() => {
+    if (!isDragging) return;
+    const onPointerMove = (e: PointerEvent) => {
+      setWindowPos({
+        x: e.clientX - dragOffset.current.x,
+        y: e.clientY - dragOffset.current.y,
+      });
+    };
+    const onPointerUp = () => {
+      setIsDragging(false);
+    };
+    window.addEventListener("pointermove", onPointerMove);
+    window.addEventListener("pointerup", onPointerUp);
+    return () => {
+      window.removeEventListener("pointermove", onPointerMove);
+      window.removeEventListener("pointerup", onPointerUp);
+    };
+  }, [isDragging]);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -164,13 +198,23 @@ export default function App() {
       !isMinimized &&
         h(
           "div",
-          { className: "crt-bezel" },
+          {
+            className: `crt-bezel ${isDragging ? "dragging" : ""}`,
+            style: {
+              transform: `translate(${windowPos.x}px, ${windowPos.y}px)`,
+            },
+          },
           h(
             "section",
             { className: "card" },
             h(
               "header",
-              { className: "window-bar" },
+              {
+                className: "window-bar draggable-bar",
+                onPointerDown: handleDragStart,
+                onDoubleClick: () => setWindowPos({ x: 0, y: 0 }),
+                title: "Drag to move window • Double-click to center",
+              },
               h(
                 "span",
                 { className: "dots", "aria-hidden": "true" },
