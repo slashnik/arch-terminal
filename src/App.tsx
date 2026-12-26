@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import "./App.css";
-import steamBg from "./assets/steam-bg.png";
+import bannerBg from "./assets/Banner3.png";
+import nikAvatar from "./assets/Avatar.png";
 
 const archLogo =
   "data:image/svg+xml;utf8," +
@@ -18,8 +19,8 @@ const links = [
 
 const taskbarApps = [
   { icon: "GH", label: "GitHub", href: "https://github.com/slashnik" },
-  { icon: "ST", label: "Steam", href: "https://steamcommunity.com" },
-  { icon: "GV", label: "GameVox", href: "https://gamevox.com" },
+  { icon: "ST", label: "Steam", href: "https://steamcommunity.com/id/slashnik-ey/" },
+  { icon: "GV", label: "GameVox", href: "https://gamevox.com/join/DDTE-3348" },
 ];
 
 const workspaces = Array.from({ length: 4 }, (_, i) => i + 1);
@@ -112,15 +113,9 @@ export default function App() {
       ref: screenRef,
       className: "screen crt",
       style: {
-        backgroundImage: `linear-gradient(rgba(0, 0, 0, 0.78), rgba(0, 0, 0, 0.88)), url("${steamBg}")`,
+        backgroundImage: `linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.45)), url("${bannerBg}")`,
       },
     },
-    h(
-      "div",
-      { className: "wallpaper-banner", "aria-hidden": "true" },
-      h("img", { src: steamBg, alt: "", className: "wallpaper-mascot" }),
-      h("span", { className: "wallpaper-path" }, "/home/nikita/links")
-    ),
     h(
       "header",
       { className: "arch-topbar" },
@@ -195,8 +190,8 @@ export default function App() {
               },
               h("div", {
                 className: "avatar",
-                "aria-label": "Steam Avatar Profile Picture",
-                style: { backgroundImage: `url("${steamBg}")` },
+                "aria-label": "Nik Avatar Profile Picture",
+                style: { backgroundImage: `url("${nikAvatar}")` },
               }),
               h("p", { className: "eyebrow" }, "USER PROFILE"),
               h("h1", null, "Nikita", h("span", null, "@arch")),
