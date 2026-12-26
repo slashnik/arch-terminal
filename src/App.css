@@ -26,36 +26,7 @@ body,
   justify-content: center;
   padding: 58px 16px 76px;
   position: relative;
-  overflow-y: auto;
-}
-
-/* Zei-Inspired Minimalist Wallpaper Layer */
-.wallpaper-banner {
-  position: fixed;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 28px;
-  pointer-events: none;
-  z-index: 1;
-  opacity: 0.28;
-  user-select: none;
-}
-
-.wallpaper-mascot {
-  width: 120px;
-  height: 120px;
-  object-fit: cover;
-  border-radius: 16px;
-  filter: grayscale(20%) contrast(1.05);
-}
-
-.wallpaper-path {
-  font-size: clamp(1.8rem, 4.5vw, 3.6rem);
-  font-weight: 500;
-  color: #ffffff;
-  letter-spacing: 0.02em;
+  overflow: hidden;
 }
 
 /* Arch Topbar (Waybar Style) */
@@ -170,6 +141,13 @@ body,
   border-radius: 20px;
   background: linear-gradient(145deg, rgba(255, 255, 255, 0.07), rgba(0, 0, 0, 0.8));
   box-shadow: 0 25px 60px rgba(0, 0, 0, 0.9), 0 0 30px rgba(23, 147, 209, 0.15);
+  position: relative;
+  z-index: 5;
+  will-change: transform;
+}
+
+.crt-bezel.dragging {
+  box-shadow: 0 30px 75px rgba(0, 0, 0, 0.95), 0 0 35px rgba(23, 147, 209, 0.35);
 }
 
 .card,
@@ -190,6 +168,16 @@ body,
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   font-size: 0.82rem;
   color: #94a3b8;
+  user-select: none;
+}
+
+.draggable-bar {
+  cursor: grab;
+  touch-action: none;
+}
+
+.draggable-bar:active {
+  cursor: grabbing;
 }
 
 .mini-bar {
@@ -252,8 +240,10 @@ body,
   width: 84px;
   height: 84px;
   border-radius: 50%;
-  background-size: cover;
+  background-color: #000000;
+  background-size: 85%;
   background-position: center;
+  background-repeat: no-repeat;
   border: 2px solid #1793d1;
   box-shadow: 0 0 20px rgba(23, 147, 209, 0.4);
   margin-bottom: 14px;
@@ -540,8 +530,7 @@ footer {
 
   .active-window,
   .topbar-right,
-  .task-label,
-  .wallpaper-banner {
+  .task-label {
     display: none;
   }
 }
