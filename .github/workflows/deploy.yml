@@ -13,7 +13,7 @@ permissions:
 
 concurrency:
   group: pages
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   deploy:
@@ -39,7 +39,7 @@ jobs:
       - name: Install & sync lockfile
         run: pnpm install --no-frozen-lockfile
 
-           - name: Commit updated pnpm-lock.yaml
+      - name: Commit updated pnpm-lock.yaml
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@https://github.com"
@@ -49,7 +49,6 @@ jobs:
             git pull --rebase origin main
             git push
           fi
-
 
       - name: Build
         run: pnpm run build
