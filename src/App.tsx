@@ -24,7 +24,6 @@ const taskbarApps = [
 ];
 
 const workspaces = Array.from({ length: 4 }, (_, i) => i + 1);
-const h = React.createElement;
 
 export default function App() {
   const screenRef = useRef<HTMLElement | null>(null);
@@ -141,7 +140,7 @@ export default function App() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
 
-  return h(
+  return React.createElement(
     "main",
     {
       ref: screenRef,
@@ -150,22 +149,22 @@ export default function App() {
         backgroundImage: `linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.45)), url("${bannerBg}")`,
       },
     },
-    h(
+    React.createElement(
       "header",
       { className: "arch-topbar" },
-      h(
+      React.createElement(
         "div",
         { className: "topbar-left" },
-        h(
+        React.createElement(
           "span",
           { className: "arch-logo", title: "Arch Linux" },
-          h("img", { src: archLogo, alt: "Arch Linux" })
+          React.createElement("img", { src: archLogo, alt: "Arch Linux" })
         ),
-        h(
+        React.createElement(
           "div",
           { className: "workspaces" },
           workspaces.map((ws) =>
-            h(
+            React.createElement(
               "button",
               {
                 key: ws,
@@ -177,26 +176,26 @@ export default function App() {
             )
           )
         ),
-        h("span", { className: "active-window" }, "alacritty — ~/links")
+        React.createElement("span", { className: "active-window" }, "alacritty — ~/links")
       ),
-      h(
+      React.createElement(
         "div",
         { className: "topbar-center" },
-        h("span", { className: "topbar-clock" }, time || "00:00:00")
+        React.createElement("span", { className: "topbar-clock" }, time || "00:00:00")
       ),
-      h(
+      React.createElement(
         "div",
         { className: "topbar-right" },
-        h("span", { className: "sys-pill" }, "CPU 14%"),
-        h("span", { className: "sys-pill" }, "RAM 3.2G"),
-        h("span", { className: "sys-pill net-pill" }, "NET UP")
+        React.createElement("span", { className: "sys-pill" }, "CPU 14%"),
+        React.createElement("span", { className: "sys-pill" }, "RAM 3.2G"),
+        React.createElement("span", { className: "sys-pill net-pill" }, "NET UP")
       )
     ),
-    h(
+    React.createElement(
       "div",
       { className: "desktop-grid" },
       !isMinimized &&
-        h(
+        React.createElement(
           "div",
           {
             className: `crt-bezel ${isDragging ? "dragging" : ""}`,
@@ -204,10 +203,10 @@ export default function App() {
               transform: `translate(${windowPos.x}px, ${windowPos.y}px)`,
             },
           },
-          h(
+          React.createElement(
             "section",
             { className: "card" },
-            h(
+            React.createElement(
               "header",
               {
                 className: "window-bar draggable-bar",
@@ -215,37 +214,37 @@ export default function App() {
                 onDoubleClick: () => setWindowPos({ x: 0, y: 0 }),
                 title: "Drag to move window • Double-click to center",
               },
-              h(
+              React.createElement(
                 "span",
                 { className: "dots", "aria-hidden": "true" },
-                h("i", null),
-                h("i", null),
-                h("i", null)
+                React.createElement("i", null),
+                React.createElement("i", null),
+                React.createElement("i", null)
               ),
-              h("span", null, "~/links"),
-              h("span", { className: "bar-right" }, "arch btw")
+              React.createElement("span", null, "~/links"),
+              React.createElement("span", { className: "bar-right" }, "arch btw")
             ),
-            h(
+            React.createElement(
               "div",
               {
                 className: "content",
                 ref: contentRef,
                 onScroll: updateScrollProgress,
               },
-              h("div", {
+              React.createElement("div", {
                 className: "avatar",
                 "aria-label": "Nik Avatar Profile Picture",
                 style: { backgroundImage: `url("${nikAvatar}")` },
               }),
-              h("p", { className: "eyebrow" }, "USER PROFILE"),
-              h("h1", null, "Nikita", h("span", null, "@arch")),
-              h("p", { className: "bio" }, "Designer, developer, and Linux enjoyer."),
-              h(
+              React.createElement("p", { className: "eyebrow" }, "USER PROFILE"),
+              React.createElement("h1", null, "Nikita", React.createElement("span", null, "@arch")),
+              React.createElement("p", { className: "bio" }, "Designer, developer, and Linux enjoyer."),
+              React.createElement(
                 "nav",
                 { className: "links", "aria-label": "My links" },
                 links.map((link, index) => {
                   const isExternal = link.href.startsWith("https://");
-                  return h(
+                  return React.createElement(
                     "a",
                     {
                       className: "link-card",
@@ -255,49 +254,49 @@ export default function App() {
                       rel: isExternal ? "noreferrer" : undefined,
                       style: { animationDelay: `${index * 80}ms` },
                     },
-                    h("span", { className: "link-icon", "aria-hidden": "true" }, "↗"),
-                    h(
+                    React.createElement("span", { className: "link-icon", "aria-hidden": "true" }, "↗"),
+                    React.createElement(
                       "span",
                       { className: "link-copy" },
-                      h("strong", null, link.label),
-                      h("small", null, link.detail)
+                      React.createElement("strong", null, link.label),
+                      React.createElement("small", null, link.detail)
                     ),
-                    h("span", { className: "link-arrow", "aria-hidden": "true" }, "→")
+                    React.createElement("span", { className: "link-arrow", "aria-hidden": "true" }, "→")
                   );
                 })
               ),
-              h(
+              React.createElement(
                 "footer",
                 null,
-                h("span", { className: "status-dot" }),
-                h("span", null, "SYSTEM ONLINE"),
-                h("span", { className: "footer-right" }, "powered by Linux")
+                React.createElement("span", { className: "status-dot" }),
+                React.createElement("span", null, "SYSTEM ONLINE"),
+                React.createElement("span", { className: "footer-right" }, "powered by Linux")
               )
             )
           )
         ),
-      h(
+      React.createElement(
         "aside",
         { className: "scroll-window-bezel", "aria-label": "Scroll Controller Window" },
-        h(
+        React.createElement(
           "div",
           { className: "scroll-window" },
-          h(
+          React.createElement(
             "header",
             { className: "window-bar mini-bar" },
-            h(
+            React.createElement(
               "span",
               { className: "dots", "aria-hidden": "true" },
-              h("i", null),
-              h("i", null)
+              React.createElement("i", null),
+              React.createElement("i", null)
             ),
-            h("span", null, "~/wheel"),
-            h("span", { className: "bar-right" }, `${scrollPercent}%`)
+            React.createElement("span", null, "~/wheel"),
+            React.createElement("span", { className: "bar-right" }, `${scrollPercent}%`)
           ),
-          h(
+          React.createElement(
             "div",
             { className: "wheel-body" },
-            h(
+            React.createElement(
               "button",
               {
                 type: "button",
@@ -307,22 +306,22 @@ export default function App() {
                 "aria-label": "Scroll up",
               },
               "▲ ",
-              h("kbd", null, "Q")
+              React.createElement("kbd", null, "Q")
             ),
-            h(
+            React.createElement(
               "div",
               {
                 className: "wheel-track",
                 onClick: handleTrackClick,
                 title: "Click anywhere on wheel track to jump",
               },
-              h("div", { className: "wheel-ridges" }),
-              h("div", {
+              React.createElement("div", { className: "wheel-ridges" }),
+              React.createElement("div", {
                 className: "wheel-thumb",
                 style: { top: `${Math.min(76, scrollPercent * 0.76)}%` },
               })
             ),
-            h(
+            React.createElement(
               "button",
               {
                 type: "button",
@@ -332,16 +331,16 @@ export default function App() {
                 "aria-label": "Scroll down",
               },
               "▼ ",
-              h("kbd", null, "E")
+              React.createElement("kbd", null, "E")
             )
           )
         )
       )
     ),
-    h(
+    React.createElement(
       "nav",
       { className: "arch-taskbar", "aria-label": "Desktop Taskbar" },
-      h(
+      React.createElement(
         "button",
         {
           type: "button",
@@ -349,11 +348,11 @@ export default function App() {
           onClick: () => setIsMinimized((prev) => !prev),
           title: "Toggle Terminal Window",
         },
-        h("span", { className: "task-icon" }, ">"),
-        h("span", { className: "task-label" }, "Terminal")
+        React.createElement("span", { className: "task-icon" }, ">"),
+        React.createElement("span", { className: "task-label" }, "Terminal")
       ),
       taskbarApps.map((app) =>
-        h(
+        React.createElement(
           "a",
           {
             key: app.label,
@@ -363,11 +362,11 @@ export default function App() {
             rel: "noreferrer",
             title: app.label,
           },
-          h("span", { className: "task-icon" }, app.icon),
-          h("span", { className: "task-label" }, app.label)
+          React.createElement("span", { className: "task-icon" }, app.icon),
+          React.createElement("span", { className: "task-label" }, app.label)
         )
       )
     ),
-    h("div", { className: "scanlines", "aria-hidden": "true" })
+    React.createElement("div", { className: "scanlines", "aria-hidden": "true" })
   );
 }
